@@ -1,0 +1,33 @@
+info:
+  name: Registrar estudiante
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/estudiantes
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Daniel",
+        "apellidos": "Ramirez Castro",
+        "correo": "daniel@example.com",
+        "identificacion": "100000004",
+        "fecha_nacimiento": "2003-08-15"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

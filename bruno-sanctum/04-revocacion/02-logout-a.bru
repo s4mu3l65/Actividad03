@@ -1,0 +1,25 @@
+meta {
+  name: Logout con token A
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - token A revocado", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Mensaje esperado", function () {
+    expect(res.body.message).to.equal("Sesión cerrada correctamente");
+  });
+}

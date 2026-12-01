@@ -1,0 +1,25 @@
+meta {
+  name: Listar materias con token
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/materias
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - listado permitido", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Incluye materias", function () {
+    expect(res.body.data.length).to.be.above(0);
+  });
+}

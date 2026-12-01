@@ -1,0 +1,21 @@
+meta {
+  name: Consultar el estudiante creado
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/estudiantes/{{estudianteId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - registro encontrado", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Listar matriculas con token
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/matriculas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - listado permitido", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Incluye estudiante y materia", function () {
+    expect(res.body.data[0].estudiante).to.be.an("object");
+    expect(res.body.data[0].materia).to.be.an("object");
+  });
+}

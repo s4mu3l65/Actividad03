@@ -1,0 +1,21 @@
+meta {
+  name: Eliminar el estudiante
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/estudiantes/{{estudianteId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - eliminado", function () {
+    expect(res.status).to.equal(200);
+  });
+}

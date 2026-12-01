@@ -1,0 +1,21 @@
+meta {
+  name: Login sin enviar campos
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 422 - error de validacion", function () {
+    expect(res.status).to.equal(422);
+  });
+}

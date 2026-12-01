@@ -1,0 +1,21 @@
+meta {
+  name: /me con token A (revocado)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 401 - el token A dejo de funcionar", function () {
+    expect(res.status).to.equal(401);
+  });
+}

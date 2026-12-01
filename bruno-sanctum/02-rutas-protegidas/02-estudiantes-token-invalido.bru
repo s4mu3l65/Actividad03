@@ -1,0 +1,25 @@
+meta {
+  name: Estudiantes con token invalido
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/estudiantes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenFalso}}
+}
+
+script:pre-request {
+  bru.setVar("tokenFalso", "999|token-inventado-que-no-existe");
+}
+
+tests {
+  test("HTTP 401 - token no reconocido", function () {
+    expect(res.status).to.equal(401);
+  });
+}

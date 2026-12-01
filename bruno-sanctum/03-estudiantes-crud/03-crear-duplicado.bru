@@ -1,0 +1,35 @@
+meta {
+  name: Crear estudiante con correo repetido
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/estudiantes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+body:json {
+  {
+    "nombre": "Otro",
+    "apellidos": "Repetido",
+    "correo": "{{correoNuevo}}",
+    "identificacion": "8-0000-0000",
+    "fecha_nacimiento": "2000-01-01"
+  }
+}
+
+tests {
+  test("HTTP 422 - correo duplicado", function () {
+    expect(res.status).to.equal(422);
+  });
+
+  test("El error es del correo", function () {
+    expect(res.body.errors).to.have.property("correo");
+  });
+}

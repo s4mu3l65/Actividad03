@@ -1,0 +1,48 @@
+meta {
+  name: Crear estudiante valido
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/estudiantes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+body:json {
+  {
+    "nombre": "Carlos",
+    "apellidos": "Ejemplo Prueba",
+    "correo": "{{correoNuevo}}",
+    "identificacion": "{{idNueva}}",
+    "fecha_nacimiento": "2001-05-10"
+  }
+}
+
+script:pre-request {
+  const n = Date.now().toString().slice(-8);
+  bru.setVar("correoNuevo", "nuevo" + n + "@correo.com");
+  bru.setVar("idNueva", "9-" + n);
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("estudianteId", res.body.data.id);
+  }
+}
+
+tests {
+  test("HTTP 201 - estudiante creado", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("Devuelve el registro creado", function () {
+    expect(res.body.data.id).to.be.ok;
+    expect(res.body.data.correo).to.equal(bru.getVar("correoNuevo"));
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Consultar estudiante eliminado
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/estudiantes/{{estudianteId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 404 - ya no existe", function () {
+    expect(res.status).to.equal(404);
+  });
+}

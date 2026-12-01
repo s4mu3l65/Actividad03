@@ -1,0 +1,31 @@
+meta {
+  name: Actualizar el estudiante
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/estudiantes/{{estudianteId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+body:json {
+  {
+    "nombre": "Carlos Andres"
+  }
+}
+
+tests {
+  test("HTTP 200 - actualizado", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("El nombre cambio", function () {
+    expect(res.body.data.nombre).to.equal("Carlos Andres");
+  });
+}

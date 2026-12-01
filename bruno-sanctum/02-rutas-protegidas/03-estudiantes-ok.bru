@@ -1,0 +1,26 @@
+meta {
+  name: Listar estudiantes con token
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/estudiantes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - listado permitido", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Respuesta paginada con datos", function () {
+    expect(res.body.data).to.be.an("array");
+    expect(res.body.data.length).to.be.above(0);
+  });
+}

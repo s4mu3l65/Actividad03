@@ -1,0 +1,25 @@
+meta {
+  name: Consultar /me con token valido
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenA}}
+}
+
+tests {
+  test("HTTP 200 - usuario autenticado", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Devuelve el usuario del token", function () {
+    expect(res.body.user.email).to.equal(bru.getEnvVar("email"));
+  });
+}

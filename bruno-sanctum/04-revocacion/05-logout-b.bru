@@ -1,0 +1,21 @@
+meta {
+  name: Logout con token B
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenB}}
+}
+
+tests {
+  test("HTTP 200 - token B revocado", function () {
+    expect(res.status).to.equal(200);
+  });
+}

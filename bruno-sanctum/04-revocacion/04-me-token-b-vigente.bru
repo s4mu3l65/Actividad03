@@ -1,0 +1,21 @@
+meta {
+  name: /me con token B (sigue vigente)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenB}}
+}
+
+tests {
+  test("HTTP 200 - solo se revoco el token actual", function () {
+    expect(res.status).to.equal(200);
+  });
+}

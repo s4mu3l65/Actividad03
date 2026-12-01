@@ -1,0 +1,27 @@
+meta {
+  name: 06 Materias - clave desactivada
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{api_key_other}}
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Prueba: desactivar una clave y comprobar que deja de funcionar.
+  Antes de ejecutar esta solicitud correr en la terminal:
+    php artisan apikey:deactivate 2
+  Esperado: 401 (la misma clave respondía 200 en la solicitud 05).
+}

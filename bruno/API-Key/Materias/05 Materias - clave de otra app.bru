@@ -1,0 +1,26 @@
+meta {
+  name: 05 Materias - clave de otra app
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{api_key_other}}
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+  res.body.consumer: eq Sistema de Tesorería
+}
+
+docs {
+  Prueba: clave perteneciente a otra aplicación (Sistema de Tesorería).
+  Esperado: 200 y "consumer" distinto al de la solicitud 02.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 02 Materias - clave valida
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{api_key}}
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+  res.body.data: isDefined
+}
+
+docs {
+  Prueba: consumir /materias con una API Key válida. Esperado: 200.
+}

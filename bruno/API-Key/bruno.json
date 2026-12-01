@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "Proyecto 4 - API Key",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

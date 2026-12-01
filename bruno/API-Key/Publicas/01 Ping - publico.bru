@@ -1,0 +1,23 @@
+meta {
+  name: 01 Ping - publico
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/ping
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Ruta pública: no requiere API Key.
+}

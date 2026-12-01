@@ -1,0 +1,23 @@
+meta {
+  name: 03 Materias - sin encabezado
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Prueba: consumir /materias sin el encabezado X-API-Key. Esperado: 401.
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Estudiantes - registrar
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/estudiantes
+  body: json
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{basic_user}}
+  password: {{basic_pass}}
+}
+
+body:json {
+  {
+    "nombre": "Ana",
+    "apellidos": "Mora Solis",
+    "correo": "ana.mora@correo.com",
+    "identificacion": "1-2345-6789",
+    "fecha_nacimiento": "2003-05-14"
+  }
+}
+
+assert {
+  res.status: eq 201
+}

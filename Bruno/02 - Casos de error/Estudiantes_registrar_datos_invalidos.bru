@@ -1,0 +1,30 @@
+meta {
+  name: Estudiantes - registrar datos invalidos
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/estudiantes
+  body: json
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{basic_user}}
+  password: {{basic_pass}}
+}
+
+body:json {
+  {
+    "nombre": ""
+  }
+}
+
+assert {
+  res.status: eq 422
+}

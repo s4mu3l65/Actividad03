@@ -1,0 +1,24 @@
+meta {
+  name: Estudiantes - id inexistente
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/estudiantes/9999
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{basic_user}}
+  password: {{basic_pass}}
+}
+
+assert {
+  res.status: eq 404
+}

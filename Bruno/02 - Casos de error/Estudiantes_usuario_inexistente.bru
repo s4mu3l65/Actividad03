@@ -1,0 +1,30 @@
+meta {
+  name: Estudiantes - usuario inexistente
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/estudiantes
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: no.existe@correo.com
+  password: {{basic_pass}}
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("incluye WWW-Authenticate", function() {
+    expect(res.getHeader("www-authenticate")).to.be.a("string");
+  });
+}

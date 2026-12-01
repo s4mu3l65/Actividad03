@@ -1,0 +1,24 @@
+meta {
+  name: Estudiantes - consultar uno
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/estudiantes/1
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{basic_user}}
+  password: {{basic_pass}}
+}
+
+assert {
+  res.status: eq 200
+}

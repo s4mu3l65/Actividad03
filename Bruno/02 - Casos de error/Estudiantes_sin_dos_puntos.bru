@@ -1,0 +1,26 @@
+meta {
+  name: Estudiantes - sin dos puntos
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/estudiantes
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Basic YWJj
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("incluye WWW-Authenticate", function() {
+    expect(res.getHeader("www-authenticate")).to.be.a("string");
+  });
+}

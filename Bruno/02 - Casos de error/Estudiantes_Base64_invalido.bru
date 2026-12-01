@@ -1,0 +1,26 @@
+meta {
+  name: Estudiantes - Base64 invalido
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/estudiantes
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Basic ###
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("incluye WWW-Authenticate", function() {
+    expect(res.getHeader("www-authenticate")).to.be.a("string");
+  });
+}

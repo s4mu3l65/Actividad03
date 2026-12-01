@@ -1,0 +1,30 @@
+meta {
+  name: Estudiantes - contrasena incorrecta
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/estudiantes
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{basic_user}}
+  password: incorrecta
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("incluye WWW-Authenticate", function() {
+    expect(res.getHeader("www-authenticate")).to.be.a("string");
+  });
+}

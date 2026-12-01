@@ -1,0 +1,22 @@
+﻿info:
+  name: 14 - Cerrar sesiÃ³n
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: http://127.0.0.1:8001/api/logout
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+

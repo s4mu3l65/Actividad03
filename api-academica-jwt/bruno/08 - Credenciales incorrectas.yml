@@ -1,0 +1,28 @@
+﻿info:
+  name: 08 - Credenciales incorrectas
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://127.0.0.1:8001/api/login
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "email": "admin@academia.test",
+          "password": "Incorrecta123"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
